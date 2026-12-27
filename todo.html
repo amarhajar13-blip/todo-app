@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { background: #0f172a; color: white; padding: 20px; text-align: center; font-family: sans-serif; }
+  h1 { color: gold; }
+  input, button { padding: 12px; margin: 6px; border-radius: 10px; border: none; }
+  button { background: gold; font-weight: bold; }
+  ul { padding: 0; }
+  li { display: flex; justify-content: space-between; align-items: center; background: #1e293b; margin: 8px; padding: 8px 14px; border-radius: 12px; }
+</style>
+</head>
+<body>
+<h1>کارێن من 📝</h1>
+<input id="kar" placeholder="کارەکێ بنڤیسە">
+<button onclick="zedeBike()">زێدە بکە</button>
+<ul id="list"></ul>
+
+<script>
+let karan = JSON.parse(localStorage.getItem("karan2") || "[]");
+
+function nishanBide() {
+  let list = document.getElementById("list");
+  list.innerHTML = "";
+  karan.forEach(function(kar, i) {
+    let li = document.createElement("li");
+    let nivis = document.createElement("span");
+    let jebirin = document.createElement("button");
+
+    nivis.textContent = (kar.temam ? "✅ " : "⬜ ") + kar.nav;
+    if (kar.temam) nivis.style.textDecoration = "line-through";
+    nivis.onclick = function() {
+      kar.temam = !kar.temam;
+      pashekeftBike();
+    };
+
+    jebirin.textContent = "🗑️";
+    jebirin.onclick = function() {
+      karan.splice(i, 1);
+      pashekeftBike();
+    };
+
+    li.appendChild(nivis);
+    li.appendChild(jebirin);
+    list.appendChild(li);
+  });
+}
+
+function pashekeftBike() {
+  localStorage.setItem("karan2", JSON.stringify(karan));
+  nishanBide();
+}
+
+function zedeBike() {
+  let input = document.getElementById("kar");
+  if (input.value === "") return;
+  karan.push({ nav: input.value, temam: false });
+  input.value = "";
+  pashekeftBike();
+}
+
+nishanBide();
+</script>
+</body>
+</html>
